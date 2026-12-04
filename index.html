@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fauzi Catur Pamungkas — Software Developer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#fafaf9',
+                        ink: '#18181b',
+                        muted: '#52525b',
+                        cobalt: {
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            50: '#eff6ff',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fafaf9;
+            color: #18181b;
+        }
+        .nav-link.active {
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cobalt-600 selection:text-white">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-md border-b border-zinc-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Identitas -->
+                <a href="#home" class="flex items-center gap-3 text-ink font-bold text-sm sm:text-base tracking-tight">
+                    <span class="w-8 h-8 rounded-md bg-ink text-white font-mono text-xs font-semibold flex items-center justify-center">
+                        FCP
+                    </span>
+                    <span>Fauzi Catur Pamungkas</span>
+                </a>
+
+                <!-- Navigasi Desktop dengan Ikon -->
+                <nav class="hidden md:flex items-center gap-6 text-sm text-muted">
+                    <a href="#about" class="nav-link hover:text-ink transition-colors inline-flex items-center gap-1.5">
+                        <i class="fa-regular fa-user text-xs text-zinc-400"></i> Tentang
+                    </a>
+                    <a href="#project" class="nav-link hover:text-ink transition-colors inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-folder-open text-xs text-zinc-400"></i> Proyek
+                    </a>
+                    <a href="#skills" class="nav-link hover:text-ink transition-colors inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-code text-xs text-zinc-400"></i> Keahlian
+                    </a>
+                    <a href="#education" class="nav-link hover:text-ink transition-colors inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-graduation-cap text-xs text-zinc-400"></i> Pendidikan
+                    </a>
+                    <a href="#contact" class="px-4 py-2 rounded-md bg-ink hover:bg-zinc-800 text-white font-medium text-xs transition-colors inline-flex items-center gap-1.5">
+                        <i class="fa-regular fa-paper-plane text-[11px]"></i> Kontak
+                    </a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden text-ink p-2 rounded-md hover:bg-zinc-100 focus:outline-none">
+                    <i id="menu-icon" class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-paper border-b border-zinc-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="#about" class="mobile-nav-link flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-muted hover:text-ink hover:bg-zinc-100">
+                <i class="fa-regular fa-user w-4 text-center text-zinc-400"></i> Tentang
+            </a>
+            <a href="#project" class="mobile-nav-link flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-muted hover:text-ink hover:bg-zinc-100">
+                <i class="fa-solid fa-folder-open w-4 text-center text-zinc-400"></i> Proyek
+            </a>
+            <a href="#skills" class="mobile-nav-link flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-muted hover:text-ink hover:bg-zinc-100">
+                <i class="fa-solid fa-code w-4 text-center text-zinc-400"></i> Keahlian
+            </a>
+            <a href="#education" class="mobile-nav-link flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-muted hover:text-ink hover:bg-zinc-100">
+                <i class="fa-solid fa-graduation-cap w-4 text-center text-zinc-400"></i> Pendidikan &amp; Sertifikasi
+            </a>
+            <a href="#contact" class="mobile-nav-link flex items-center justify-center gap-2 px-3 py-2.5 rounded-md text-sm bg-ink text-white font-medium mt-2">
+                <i class="fa-regular fa-paper-plane text-xs"></i> Hubungi Saya
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= 1. HERO SECTION ================= -->
+    <section id="home" class="pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-zinc-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-center">
+                
+                <!-- Kolom Teks Utama -->
+                <div class="md:col-span-8 order-2 md:order-1">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-zinc-200 text-xs font-mono text-muted mb-5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                        Tersedia untuk posisi  Web Developer
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-ink leading-[1.18] mb-3">
+                        Fauzi Catur Pamungkas
+                    </h1>
+
+                    <p class="text-base sm:text-lg font-semibold text-cobalt-600 mb-5">
+                         Web Developer — PHP &amp; Laravel
+                    </p>
+
+                    <p class="text-muted text-sm sm:text-base leading-relaxed mb-8 max-w-2xl">
+                        Lulusan S1 Ilmu Komputer (2025) yang berfokus pada pengembangan aplikasi web berbasis <strong>Laravel 10, PHP, dan MySQL</strong>. Terbiasa membangun fitur pengelolaan data (CRUD), relasi database, validasi input, hingga pengaturan hak akses pengguna untuk kebutuhan operasional.
+                    </p>
+
+                    <!-- Tombol Aksi dengan Ikon -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="#project" class="px-5 py-2.5 rounded-md bg-cobalt-600 hover:bg-cobalt-700 text-white text-sm font-semibold transition-colors inline-flex items-center gap-2">
+                            <i class="fa-solid fa-laptop-code text-xs"></i> Lihat Proyek Skripsi
+                        </a>
+                        <a href="https://wa.me/6287896209199?text=Halo%20Fauzi,%20saya%20melihat%20portofolio%20web%20Anda." target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md bg-white hover:bg-zinc-100 text-ink border border-zinc-300 text-sm font-medium transition-colors inline-flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i> WhatsApp
+                        </a>
+                        <a href="https://github.com/fauzicatur" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-md bg-white hover:bg-zinc-100 text-ink border border-zinc-300 text-sm font-medium transition-colors inline-flex items-center gap-2">
+                            <i class="fa-brands fa-github text-base"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Foto Profil -->
+                <div class="md:col-span-4 order-1 md:order-2 flex md:justify-end">
+                    <div class="w-40 h-52 sm:w-48 sm:h-60 rounded-xl bg-white p-1.5 border border-zinc-200 shadow-sm">
+                        <div class="w-full h-full rounded-lg overflow-hidden bg-zinc-100 relative">
+                            <img 
+                                src="WhatsApp Image 2026-10-31 at 21.40.10.jpeg" 
+                                alt="Foto Fauzi Catur Pamungkas" 
+                                class="w-full h-full object-cover object-top"
+                                onerror="this.style.display='none'; document.getElementById('photo-fallback').classList.remove('hidden');"
+                            >
+                            <!-- Fallback bersih jika file foto lokal tidak terbaca -->
+                            <div id="photo-fallback" class="hidden w-full h-full bg-zinc-900 text-white flex flex-col items-center justify-center p-4 text-center">
+                                <span class="font-mono text-2xl font-bold tracking-widest text-white">FCP</span>
+                                <span class="text-[11px] text-zinc-400 mt-1">Fauzi Catur P.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 2. ABOUT SECTION ================= -->
+    <section id="about" class="py-16 sm:py-20 bg-white border-b border-zinc-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+                
+                <!-- Kolom Kiri: Judul & Ringkasan Fakta -->
+                <div class="md:col-span-4 space-y-6">
+                    <div>
+                        <p class="font-mono text-xs text-cobalt-600 font-medium mb-1">01 / PROFIL</p>
+                        <h2 class="text-2xl font-bold text-ink tracking-tight">Tentang Saya</h2>
+                    </div>
+
+                    <dl class="space-y-4 border-t border-zinc-200 pt-5 text-sm">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-graduation-cap text-cobalt-600 mt-1 w-4 text-center"></i>
+                            <div>
+                                <dt class="text-xs font-mono text-muted uppercase">Pendidikan</dt>
+                                <dd class="font-semibold text-ink mt-0.5">S1 Ilmu Komputer (IPK 3.88 / 4.00)</dd>
+                                <dd class="text-xs text-muted">Universitas Muhammadiyah Metro</dd>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-cobalt-600 mt-1 w-4 text-center"></i>
+                            <div>
+                                <dt class="text-xs font-mono text-muted uppercase">Domisili</dt>
+                                <dd class="font-semibold text-ink mt-0.5">Lampung Tengah, Lampung</dd>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-layer-group text-cobalt-600 mt-1 w-4 text-center"></i>
+                            <div>
+                                <dt class="text-xs font-mono text-muted uppercase">Fokus Saat Ini</dt>
+                                <dd class="font-semibold text-ink mt-0.5">Backend &amp; Full-Stack Web (Laravel)</dd>
+                            </div>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- Kolom Kanan: Narasi Kerja -->
+                <div class="md:col-span-8 space-y-4 text-sm sm:text-base text-muted leading-relaxed">
+                    <p>
+                        Saya menyelesaikan studi <strong>S1 Ilmu Komputer pada tahun 2025</strong> di Universitas Muhammadiyah Metro dengan IPK <strong>3.88</strong>. Selama perkuliahan hingga tugas akhir, saya banyak mengerjakan pengembangan sistem informasi berbasis web yang berfokus pada pengelolaan data operasional.
+                    </p>
+                    <p>
+                        Pada proyek skripsi, saya merancang dan membangun <strong>Sistem Informasi Pengelolaan Inventory Berbasis Web</strong> menggunakan Laravel 10 dan MySQL untuk menggantikan pencatatan stok manual. Melalui proyek tersebut, saya terbiasa menyusun skema database relasional, menerapkan aturan validasi transaksi agar stok tetap sinkron, serta memisahkan hak akses antara admin dan petugas lapangan.
+                    </p>
+                    <p>
+                        Sebagai pengembang di tahap awal karier, saya mengutamakan kode yang rapi, alur logika yang jelas, serta keterbukaan terhadap masukan teknis maupun standar kerja tim.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. PROJECTS SECTION (4 GAMBAR ASLI) ================= -->
+    <section id="project" class="py-16 sm:py-20 bg-paper border-b border-zinc-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <p class="font-mono text-xs text-cobalt-600 font-medium mb-1">02 / PROYEK UTAMA</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Studi Kasus Aplikasi Web</h2>
+                </div>
+                <a href="https://github.com/fauzicatur/inventory-management-system" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-ink hover:text-cobalt-600 transition-colors">
+                    <i class="fa-brands fa-github text-base"></i> github.com/fauzicatur/inventory-management-system <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                </a>
+            </div>
+
+            <!-- Kontainer Proyek -->
+            <div class="bg-white rounded-xl border border-zinc-200 overflow-hidden">
+                
+                <!-- Header & Penjelasan Studi Kasus -->
+                <div class="p-6 sm:p-8 border-b border-zinc-200">
+                    <div class="flex flex-wrap items-center gap-2 mb-4">
+                        <span class="px-2.5 py-1 rounded bg-cobalt-50 text-cobalt-700 font-mono text-xs font-medium inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-bookmark text-[10px]"></i> Tugas Akhir / Skripsi
+                        </span>
+                        <span class="px-2.5 py-1 rounded bg-zinc-100 text-zinc-700 font-mono text-xs inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-laravel text-red-600"></i> Laravel 10
+                        </span>
+                        <span class="px-2.5 py-1 rounded bg-zinc-100 text-zinc-700 font-mono text-xs inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-php text-indigo-600"></i> PHP 8
+                        </span>
+                        <span class="px-2.5 py-1 rounded bg-zinc-100 text-zinc-700 font-mono text-xs inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-database text-cobalt-600"></i> MySQL
+                        </span>
+                        <span class="px-2.5 py-1 rounded bg-zinc-100 text-zinc-700 font-mono text-xs inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-bootstrap text-purple-600"></i> Bootstrap
+                        </span>
+                    </div>
+
+                    <h3 class="text-xl sm:text-2xl font-bold text-ink mb-3">
+                        Sistem Informasi Pengelolaan Inventory Berbasis Web (Metode EOQ)
+                    </h3>
+
+                    <p class="text-muted text-sm sm:text-base leading-relaxed mb-6">
+                        Aplikasi web untuk mengelola pencatatan persediaan barang gudang secara terpusat. Sistem ini menangani data master barang dan supplier, pencatatan barang masuk/keluar, penerbitan surat jalan, rekap laporan stok, serta perhitungan <strong>Economic Order Quantity (EOQ)</strong> guna membantu menentukan jumlah pemesanan barang yang ekonomis.
+                    </p>
+
+                    <!-- Rincian Implementasi Teknis -->
+                    <div class="border-t border-zinc-100 pt-5 mb-6">
+                        <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-ink mb-4">
+                            Ruang Lingkup &amp; Fitur yang Dibangun
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 text-sm text-muted">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cobalt-600 text-xs mt-1"></i>
+                                <span><strong>Manajemen Master Data:</strong> Pengelolaan data barang, satuan, stok minimum, serta data supplier dengan operasi CRUD.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cobalt-600 text-xs mt-1"></i>
+                                <span><strong>Mutasi Stok Otomatis:</strong> Pencatatan barang masuk dan keluar yang memperbarui saldo stok secara langsung disertai validasi ketersediaan barang.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cobalt-600 text-xs mt-1"></i>
+                                <span><strong>Perhitungan Metode EOQ:</strong> Menghitung kuantitas pemesanan optimal berdasarkan permintaan tahunan (D), biaya pemesanan (S), dan biaya penyimpanan (H), dilengkapi fitur hitung ulang.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cobalt-600 text-xs mt-1"></i>
+                                <span><strong>Surat Jalan &amp; Pelaporan:</strong> Pembuatan dokumen surat jalan siap cetak serta rekap laporan stok, transaksi, dan laporan EOQ.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5 md:col-span-2">
+                                <i class="fa-solid fa-check text-cobalt-600 text-xs mt-1"></i>
+                                <span><strong>Pembagian Hak Akses (RBAC):</strong> Pemisahan menu dan otorisasi tindakan antara peran <strong>Admin</strong> dan <strong>Petugas Gudang</strong>.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bar Aksi Repository -->
+                    <div class="pt-4 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2 text-xs text-muted font-mono truncate">
+                            <i class="fa-solid fa-code-branch text-zinc-400"></i>
+                            <span class="truncate">https://github.com/fauzicatur/inventory-management-system</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="salinTeks('https://github.com/fauzicatur/inventory-management-system')" class="px-3 py-1.5 rounded-md border border-zinc-200 hover:bg-zinc-50 text-ink text-xs font-medium transition-colors inline-flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i> Salin URL
+                            </button>
+                            <button onclick="openDemoModal()" class="px-3 py-1.5 rounded-md border border-zinc-200 hover:bg-zinc-50 text-ink text-xs font-medium transition-colors inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-diagram-project text-cobalt-600"></i> Alur Sistem
+                            </button>
+                            <a href="https://github.com/fauzicatur/inventory-management-system" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-md bg-ink hover:bg-zinc-800 text-white text-xs font-medium transition-colors inline-flex items-center gap-1.5">
+                                <i class="fa-brands fa-github"></i> Kode Sumber
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galeri 4 Screenshot Asli Aplikasi -->
+                <div class="p-6 sm:p-8 bg-zinc-50/80">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h4 class="text-sm font-bold text-ink flex items-center gap-2">
+                                <i class="fa-solid fa-desktop text-cobalt-600"></i> Tangkapan Layar Aplikasi (4 Modul Utama)
+                            </h4>
+                            <p class="text-xs text-muted mt-0.5">
+                                Pilih tab di bawah untuk melihat tampilan asli aplikasi atau klik gambar untuk memperbesar:
+                            </p>
+                        </div>
+                        <span class="font-mono text-[11px] text-muted">4 Screenshot Asli</span>
+                    </div>
+
+                    <!-- Navigasi 4 Tab -->
+                    <div class="flex flex-wrap gap-2 mb-4" role="tablist">
+                        <button onclick="switchScreenTab(1)" id="tab-btn-1" class="screen-tab-btn px-3.5 py-2 rounded-md text-xs font-medium transition-colors bg-ink text-white inline-flex items-center gap-2">
+                            <i class="fa-solid fa-gauge-high text-[11px]"></i> 1. Dashboard
+                        </button>
+                        <button onclick="switchScreenTab(2)" id="tab-btn-2" class="screen-tab-btn px-3.5 py-2 rounded-md text-xs font-medium transition-colors bg-white text-muted hover:text-ink border border-zinc-200 inline-flex items-center gap-2">
+                            <i class="fa-solid fa-boxes-stacked text-[11px]"></i> 2. Data Barang
+                        </button>
+                        <button onclick="switchScreenTab(3)" id="tab-btn-3" class="screen-tab-btn px-3.5 py-2 rounded-md text-xs font-medium transition-colors bg-white text-muted hover:text-ink border border-zinc-200 inline-flex items-center gap-2">
+                            <i class="fa-solid fa-truck-ramp-box text-[11px]"></i> 3. Barang Masuk
+                        </button>
+                        <button onclick="switchScreenTab(4)" id="tab-btn-4" class="screen-tab-btn px-3.5 py-2 rounded-md text-xs font-medium transition-colors bg-white text-muted hover:text-ink border border-zinc-200 inline-flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-[11px]"></i> 4. Metode EOQ
+                        </button>
+                    </div>
+
+                    <!-- Frame Browser untuk Screenshot Asli -->
+                    <div class="rounded-lg overflow-hidden border border-zinc-300 bg-white shadow-xs">
+                        <!-- Topbar Browser -->
+                        <div class="bg-zinc-900 px-4 py-2.5 flex items-center justify-between border-b border-zinc-800">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+                            </div>
+                            <div class="bg-zinc-800 text-zinc-300 text-[11px] font-mono px-3 py-0.5 rounded border border-zinc-700 truncate max-w-xs sm:max-w-md">
+                                <span id="mockup-url">http://localhost:8000/admin/dashboard</span>
+                            </div>
+                            <button onclick="zoomActiveImage()" class="text-[11px] font-mono text-zinc-300 hover:text-white inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> <span class="hidden sm:inline">Perbesar</span>
+                            </button>
+                        </div>
+
+                        <!-- Konten 4 Tab Screenshot -->
+                        <div class="bg-zinc-100">
+                            
+                            <!-- TAB 1: DASHBOARD -->
+                            <div id="screen-content-1" class="screen-tab-content">
+                                <div class="relative group cursor-zoom-in" onclick="openImageZoom('dashboard.png', '1. Dashboard Admin — Ringkasan Total Barang, Transaksi Masuk, dan Transaksi Keluar')">
+                                    <img 
+                                        src="dashboard.png" 
+                                        alt="Tampilan Dashboard Admin Sistem Inventory Laravel" 
+                                        class="w-full h-auto block"
+                                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                    >
+                                    <div class="hidden p-12 text-center bg-zinc-50 text-muted text-xs font-mono">
+                                        Simpan gambar screenshot Dashboard dengan nama file <strong class="text-ink">dashboard.png</strong> di folder yang sama dengan <strong class="text-ink">index.html</strong>.
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 bg-white border-t border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted">
+                                    <span><strong class="text-ink">Dashboard Admin:</strong> Menampilkan ringkasan total master barang (10), transaksi masuk (25), dan transaksi keluar (10).</span>
+                                    <button onclick="openImageZoom('dashboard.png', '1. Dashboard Admin — Ringkasan Total Barang, Transaksi Masuk, dan Transaksi Keluar')" class="text-cobalt-600 font-medium hover:underline shrink-0 text-left sm:text-right">
+                                        Lihat ukuran penuh →
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- TAB 2: DATA BARANG -->
+                            <div id="screen-content-2" class="screen-tab-content hidden">
+                                <div class="relative group cursor-zoom-in" onclick="openImageZoom('data-barang.png', '2. Master Data Barang — Pengelolaan Stok, Stok Minimum, dan Harga')">
+                                    <img 
+                                        src="data barang.png" 
+                                        alt="Tampilan Master Data Barang Sistem Inventory Laravel" 
+                                        class="w-full h-auto block"
+                                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                    >
+                                    <div class="hidden p-12 text-center bg-zinc-50 text-muted text-xs font-mono">
+                                        Simpan gambar screenshot Data Barang dengan nama file <strong class="text-ink">data-barang.png</strong> di folder yang sama dengan <strong class="text-ink">index.html</strong>.
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 bg-white border-t border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted">
+                                    <span><strong class="text-ink">Master Data Barang:</strong> Pengelolaan daftar item barang beserta kode, satuan, stok terkini, batas stok minimum, harga beli, dan harga jual.</span>
+                                    <button onclick="openImageZoom('data-barang.png', '2. Master Data Barang — Pengelolaan Stok, Stok Minimum, dan Harga')" class="text-cobalt-600 font-medium hover:underline shrink-0 text-left sm:text-right">
+                                        Lihat ukuran penuh →
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- TAB 3: BARANG MASUK -->
+                            <div id="screen-content-3" class="screen-tab-content hidden">
+                                <div class="relative group cursor-zoom-in" onclick="openImageZoom('barang-masuk.png', '3. Transaksi Barang Masuk — Pencatatan Pasokan dari Supplier')">
+                                    <img 
+                                        src="barang masuk.png" 
+                                        alt="Tampilan Daftar Barang Masuk Sistem Inventory Laravel" 
+                                        class="w-full h-auto block"
+                                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                    >
+                                    <div class="hidden p-12 text-center bg-zinc-50 text-muted text-xs font-mono">
+                                        Simpan gambar screenshot Barang Masuk dengan nama file <strong class="text-ink">barang-masuk.png</strong> di folder yang sama dengan <strong class="text-ink">index.html</strong>.
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 bg-white border-t border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted">
+                                    <span><strong class="text-ink">Transaksi Barang Masuk:</strong> Mencatat barang yang diterima dari pemasok beserta jumlah, tanggal masuk, dan keterangan transaksi.</span>
+                                    <button onclick="openImageZoom('barang-masuk.png', '3. Transaksi Barang Masuk — Pencatatan Pasokan dari Supplier')" class="text-cobalt-600 font-medium hover:underline shrink-0 text-left sm:text-right">
+                                        Lihat ukuran penuh →
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- TAB 4: METODE EOQ -->
+                            <div id="screen-content-4" class="screen-tab-content hidden">
+                                <div class="relative group cursor-zoom-in" onclick="openImageZoom('metode-eoq.png', '4. Perhitungan Metode EOQ — Penentuan Jumlah Pemesanan Optimal')">
+                                    <img 
+                                        src="metode eoq.png" 
+                                        alt="Tampilan Perhitungan Metode EOQ Sistem Inventory Laravel" 
+                                        class="w-full h-auto block"
+                                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                    >
+                                    <div class="hidden p-12 text-center bg-zinc-50 text-muted text-xs font-mono">
+                                        Simpan gambar screenshot Metode EOQ dengan nama file <strong class="text-ink">metode-eoq.png</strong> di folder yang sama dengan <strong class="text-ink">index.html</strong>.
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 bg-white border-t border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted">
+                                    <span><strong class="text-ink">Perhitungan Metode EOQ:</strong> Menghitung kuantitas pesanan ekonomis berdasarkan jumlah permintaan, biaya pemesanan, dan biaya penyimpanan.</span>
+                                    <button onclick="openImageZoom('metode-eoq.png', '4. Perhitungan Metode EOQ — Penentuan Jumlah Pemesanan Optimal')" class="text-cobalt-600 font-medium hover:underline shrink-0 text-left sm:text-right">
+                                        Lihat ukuran penuh →
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4. TECH STACK & SKILLS SECTION (DENGAN LOGO SKILL) ================= -->
+    <section id="skills" class="py-16 sm:py-20 bg-white border-b border-zinc-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="mb-10">
+                <p class="font-mono text-xs text-cobalt-600 font-medium mb-1">03 / KEAHLIAN &amp; PERANGKAT</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Teknologi yang Dikuasai</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-200 border border-zinc-200 rounded-xl bg-paper">
+                
+                <!-- Kolom 1: Backend & Database -->
+                <div class="p-6">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="w-7 h-7 rounded-md bg-cobalt-50 text-cobalt-600 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-server"></i>
+                        </span>
+                        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+                            Backend &amp; Database
+                        </h3>
+                    </div>
+                    <p class="text-xs text-muted mb-4 leading-relaxed">
+                        Pengembangan logika aplikasi server-side, perancangan tabel relasional, dan autentikasi.
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1.5 rounded-md bg-white border border-zinc-200 text-ink inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-php text-indigo-600 text-sm"></i> PHP 8
+                        </span>
+                        <span class="px-2.5 py-1.5 rounded-md bg-white border border-zinc-200 text-ink inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-laravel text-red-600 text-sm"></i> Laravel 10
+                        </span>
+                        <span class="px-2.5 py-1.5 rounded-md bg-white border border-zinc-200 text-ink inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-database text-cobalt-600 text-xs"></i> MySQL
+                        </span>
+                        <span class="px-2.5 py-1.5 rounded-md bg-white border border-zinc-200 text-ink inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-plug text-zinc-500 text-xs"></i> REST API (Dasar)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Frontend Web -->
+                <div class="p-6">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="w-7 h-7 rounded-md bg-cobalt-50 text-cobalt-600 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-window-maximize"></i>
+                        </span>
+                        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+                            Frontend Web
+                        </h3>
+                    </div>
+                    <p class="text-xs text-muted mb-4 leading-relaxed">
+                        Penyusunan antarmuka responsif dan integrasi tampilan dengan template Blade maupun DOM dasar.
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1.5 rounded-md bg-white border border-zinc-200 text-ink inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-html5 text-orange-600 text-sm"></i> HTML5
+                        </span>
+                        <span class="px-2.5 py-1.5 rounded-md bg-white border border-zinc-200 text-ink inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-css3-alt text-blue-600 text-sm"></i> CSS3
+                        </span>
+                        <span class="px-2.5 py-1.5 rounded-md bg-white border border-zinc-200 text-ink inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-js text-amber-500 text-sm"></i> JavaScript
+                        </span>
+                        <span class="px-2.5 py-1.5 rounded-md bg-white border border-zinc-200 text-ink inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-bootstrap text-purple-600 text-sm"></i> Bootstrap
+                        </span>
+                        <span class="px-2.5 py-1.5 rounded-md bg-white border border-zinc-200 text-ink inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-wind text-sky-500 text-xs"></i> Tailwind CSS
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Kolom 3: Tools & Alur Kerja -->
+                <div class="p-6">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="w-7 h-7 rounded-md bg-cobalt-50 text-cobalt-600 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-toolbox"></i>
+                        </span>
+                        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+                            Tools &amp; Alur Kerja
+                        </h3>
+                    </div>
+                    <p class="text-xs text-muted mb-4 leading-relaxed">
+                        Perangkat pengembangan lokal, pencatatan versi kode, serta kebiasaan kerja sehari-hari.
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1.5 rounded-md bg-white border border-zinc-200 text-ink inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-git-alt text-orange-600 text-sm"></i> Git
+                        </span>
+                        <span class="px-2.5 py-1.5 rounded-md bg-white border border-zinc-200 text-ink inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-github text-ink text-sm"></i> GitHub
+                        </span>
+                        <span class="px-2.5 py-1.5 rounded-md bg-white border border-zinc-200 text-ink inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-code text-blue-600 text-xs"></i> VS Code
+                        </span>
+                        <span class="px-2.5 py-1.5 rounded-md bg-white border border-zinc-200 text-ink inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-hard-drive text-orange-500 text-xs"></i> XAMPP
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. EDUCATION & CERTIFICATIONS ================= -->
+    <section id="education" class="py-16 sm:py-20 bg-paper border-b border-zinc-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="mb-10">
+                <p class="font-mono text-xs text-cobalt-600 font-medium mb-1">04 / REKAM JEJAK AKADEMIK</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Pendidikan &amp; Sertifikasi</h2>
+            </div>
+
+            <div class="divide-y divide-zinc-200 border-t border-b border-zinc-200">
+                
+                <!-- Item 1: Pendidikan -->
+                <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div class="md:col-span-3 font-mono text-xs text-muted flex items-center gap-2 self-start">
+                        <i class="fa-regular fa-calendar text-zinc-400"></i> 2021 – 2025
+                    </div>
+                    <div class="md:col-span-9">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base sm:text-lg font-bold text-ink flex items-center gap-2">
+                                <i class="fa-solid fa-graduation-cap text-cobalt-600 text-sm"></i>
+                                S1 Ilmu Komputer — Universitas Muhammadiyah Metro
+                            </h3>
+                            <span class="font-mono text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded">
+                                IPK 3.88 / 4.00
+                            </span>
+                        </div>
+                        <p class="text-sm text-muted mt-2 leading-relaxed">
+                            Mempelajari rekayasa perangkat lunak, pemrograman web, dan basis data. Menyelesaikan tugas akhir pengembangan Sistem Informasi Pengelolaan Inventory Berbasis Web menggunakan Laravel 10 dan metode EOQ.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Sertifikasi BNSP -->
+                <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div class="md:col-span-3 font-mono text-xs text-muted flex items-center gap-2 self-start">
+                        <i class="fa-regular fa-calendar text-zinc-400"></i> 2024 – 2025
+                    </div>
+                    <div class="md:col-span-9">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base font-bold text-ink flex items-center gap-2">
+                                <i class="fa-solid fa-award text-cobalt-600 text-sm"></i>
+                                Sertifikasi Kompetensi BNSP — Pengoperasian Komputer
+                            </h3>
+                            <span class="font-mono text-xs text-muted">Okupasi: Data Entry Coordinator</span>
+                        </div>
+                        <p class="text-sm text-muted mt-1.5 leading-relaxed">
+                            Sertifikasi resmi Badan Nasional Sertifikasi Profesi (BNSP) yang menguji ketelitian pengolahan data, pengoperasian perangkat lunak perkantoran, dan manajemen dokumen digital.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Program WMK -->
+                <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div class="md:col-span-3 font-mono text-xs text-muted flex items-center gap-2 self-start">
+                        <i class="fa-regular fa-calendar text-zinc-400"></i> 2023
+                    </div>
+                    <div class="md:col-span-9">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base font-bold text-ink flex items-center gap-2">
+                                <i class="fa-solid fa-rocket text-cobalt-600 text-sm"></i>
+                                Program Wirausaha Merdeka (WMK) — Precision Technopreneurship
+                            </h3>
+                            <a href="https://s.id/ds9Sc" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-cobalt-600 hover:underline inline-flex items-center gap-1">
+                                Sertifikat (s.id/ds9Sc) <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                        <p class="text-sm text-muted mt-1.5 leading-relaxed">
+                            Program kewirausahaan berbasis teknologi tingkat nasional di Universitas Muhammadiyah Metro yang melatih kerja sama tim, perumusan solusi berbasis masalah pengguna, dan validasi produk.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. CONTACT SECTION (DENGAN LOGO WHATSAPP, EMAIL, GITHUB) ================= -->
+    <section id="contact" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="max-w-2xl mb-10">
+                <p class="font-mono text-xs text-cobalt-600 font-medium mb-1">05 / KONTAK</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-3">Mari Terhubung</h2>
+                <p class="text-sm sm:text-base text-muted leading-relaxed">
+                    Saat ini saya terbuka untuk peluang kerja penuh waktu (<em>full-time</em>), magang, maupun proyek kolaborasi di bidang <strong> Software Developer</strong> atau <strong>Backend Developer (PHP/Laravel)</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                
+                <!-- Email -->
+                <div class="p-5 rounded-xl border border-zinc-200 bg-paper flex flex-col justify-between">
+                    <div>
+                        <div class="w-9 h-9 rounded-lg bg-cobalt-50 text-cobalt-600 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-envelope text-base"></i>
+                        </div>
+                        <span class="font-mono text-xs text-muted block mb-1">EMAIL</span>
+                        <a href="mailto:fauzzy987@gmail.com" class="text-sm font-semibold text-ink hover:text-cobalt-600 break-all">
+                            fauzzy987@gmail.com
+                        </a>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-zinc-200 flex items-center justify-between text-xs">
+                        <a href="mailto:fauzzy987@gmail.com" class="text-cobalt-600 font-medium hover:underline inline-flex items-center gap-1.5">
+                            <i class="fa-regular fa-paper-plane text-[11px]"></i> Kirim Email
+                        </a>
+                        <button onclick="salinTeks('fauzzy987@gmail.com')" class="text-muted hover:text-ink font-mono inline-flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> Salin
+                        </button>
+                    </div>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="p-5 rounded-xl border border-zinc-200 bg-paper flex flex-col justify-between">
+                    <div>
+                        <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </div>
+                        <span class="font-mono text-xs text-muted block mb-1">WHATSAPP</span>
+                        <a href="https://wa.me/6287896209199?text=Halo%20Fauzi,%20saya%20melihat%20portofolio%20web%20Anda." target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-ink hover:text-emerald-700">
+                            0878-9620-9199
+                        </a>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-zinc-200 flex items-center justify-between text-xs">
+                        <a href="https://wa.me/6287896209199?text=Halo%20Fauzi,%20saya%20melihat%20portofolio%20web%20Anda." target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-medium hover:underline inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp"></i> Chat WhatsApp
+                        </a>
+                        <button onclick="salinTeks('087896209199')" class="text-muted hover:text-ink font-mono inline-flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> Salin
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GitHub -->
+                <div class="p-5 rounded-xl border border-zinc-200 bg-paper flex flex-col justify-between">
+                    <div>
+                        <div class="w-9 h-9 rounded-lg bg-zinc-200/70 text-ink flex items-center justify-center mb-3">
+                            <i class="fa-brands fa-github text-lg"></i>
+                        </div>
+                        <span class="font-mono text-xs text-muted block mb-1">GITHUB</span>
+                        <a href="https://github.com/fauzicatur" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-ink hover:text-cobalt-600">
+                            github.com/fauzicatur
+                        </a>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-zinc-200 flex items-center justify-between text-xs">
+                        <a href="https://github.com/fauzicatur" target="_blank" rel="noopener noreferrer" class="text-cobalt-600 font-medium hover:underline inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Lihat Profil
+                        </a>
+                        <button onclick="salinTeks('https://github.com/fauzicatur')" class="text-muted hover:text-ink font-mono inline-flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> Salin
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-paper border-t border-zinc-200 py-8 text-xs text-muted">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>© 2026 Fauzi Catur Pamungkas — Lampung Tengah, Indonesia.</p>
+            <div class="flex items-center gap-4">
+                <a href="mailto:fauzzy987@gmail.com" aria-label="Email" class="text-muted hover:text-ink transition-colors">
+                    <i class="fa-solid fa-envelope text-sm"></i>
+                </a>
+                <a href="https://wa.me/6287896209199" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="text-muted hover:text-emerald-600 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                </a>
+                <a href="https://github.com/fauzicatur" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-muted hover:text-ink transition-colors">
+                    <i class="fa-brands fa-github text-sm"></i>
+                </a>
+                <span class="text-zinc-300">|</span>
+                <a href="#home" class="font-mono text-ink hover:text-cobalt-600">Kembali ke atas ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL ALUR SISTEM ================= -->
+    <div id="demo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-xl max-w-lg w-full overflow-hidden shadow-xl border border-zinc-200">
+            <div class="px-5 py-4 border-b border-zinc-200 flex items-center justify-between">
+                <h3 class="font-bold text-sm text-ink flex items-center gap-2">
+                    <i class="fa-solid fa-diagram-project text-cobalt-600"></i> Alur Kerja Sistem Inventory (EOQ)
+                </h3>
+                <button onclick="closeDemoModal()" aria-label="Tutup Modal" class="text-muted hover:text-ink">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 text-sm text-muted space-y-4">
+                <p>
+                    Aplikasi dibangun dengan arsitektur MVC pada <strong>Laravel 10</strong> dan database relasional <strong>MySQL</strong>.
+                </p>
+                <div class="bg-paper p-4 rounded-lg border border-zinc-200 space-y-2">
+                    <p class="font-mono font-semibold text-ink text-xs uppercase">Urutan Proses Aplikasi:</p>
+                    <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm">
+                        <li><strong>Autentikasi &amp; Peran:</strong> Memvalidasi sesi pengguna dan membatasi akses antara <strong>Admin</strong> dan <strong>Petugas Gudang</strong>.</li>
+                        <li><strong>Master Data:</strong> Mengelola referensi barang, batas stok minimum, dan data pemasok.</li>
+                        <li><strong>Transaksi &amp; Validasi Stok:</strong> Mencatat barang masuk/keluar serta mencegah pengeluaran barang melebihi sisa stok.</li>
+                        <li><strong>Analisis EOQ:</strong> Menghitung jumlah pesanan optimal per periode berdasarkan parameter biaya dan permintaan.</li>
+                        <li><strong>Dokumen &amp; Laporan:</strong> Mencetak surat jalan serta mengekspor rekap stok, transaksi, dan laporan EOQ.</li>
+                    </ol>
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button onclick="closeDemoModal()" class="px-4 py-2 rounded-md border border-zinc-200 text-ink text-xs font-medium hover:bg-zinc-50">
+                        Tutup
+                    </button>
+                    <a href="https://github.com/fauzicatur/inventory-management-system" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-ink hover:bg-zinc-800 text-white text-xs font-medium transition-colors">
+                        <i class="fa-brands fa-github"></i> Buka Repository
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL ZOOM SCREENSHOT ================= -->
+    <div id="image-zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-950/85 backdrop-blur-xs">
+        <div class="bg-white rounded-xl max-w-5xl w-full overflow-hidden shadow-2xl border border-zinc-700">
+            <div class="px-4 py-3 bg-zinc-900 text-white flex items-center justify-between gap-4">
+                <span id="zoom-caption" class="text-xs font-mono truncate">Pratinjau Gambar</span>
+                <button onclick="closeImageZoom()" aria-label="Tutup Gambar" class="text-zinc-400 hover:text-white px-2 py-1">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <div class="bg-zinc-100 max-h-[82vh] overflow-auto">
+                <img id="zoom-img" src="" alt="Perbesaran Tampilan Aplikasi" class="w-full h-auto block">
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFIKASI ================= -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-md bg-ink text-white shadow-lg text-xs font-mono">
+        <i class="fa-solid fa-check text-emerald-400"></i>
+        <span id="toast-msg">Berhasil disalin</span>
+    </div>
+
+    <script>
+        // 1. Toggle Menu Mobile
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.className = mobileMenu.classList.contains('hidden')
+                ? 'fa-solid fa-bars text-base'
+                : 'fa-solid fa-xmark text-base';
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-base';
+            });
+        });
+
+        // 2. Tab Pratinjau 4 Gambar Asli Proyek
+        let activeTabIndex = 1;
+
+        const tabData = {
+            1: {
+                url: 'http://localhost:8000/admin/dashboard',
+                img: 'dashboard.png',
+                caption: '1. Dashboard Admin — Ringkasan Total Barang, Transaksi Masuk, dan Transaksi Keluar'
+            },
+            2: {
+                url: 'http://localhost:8000/admin/barang',
+                img: 'data-barang.png',
+                caption: '2. Master Data Barang — Pengelolaan Stok, Stok Minimum, dan Harga'
+            },
+            3: {
+                url: 'http://localhost:8000/admin/barang-masuk',
+                img: 'barang-masuk.png',
+                caption: '3. Transaksi Barang Masuk — Pencatatan Pasokan dari Supplier'
+            },
+            4: {
+                url: 'http://localhost:8000/admin/eoq',
+                img: 'metode-eoq.png',
+                caption: '4. Perhitungan Metode EOQ — Penentuan Jumlah Pemesanan Optimal'
+            }
+        };
+
+        function switchScreenTab(tabIndex) {
+            activeTabIndex = tabIndex;
+
+            document.querySelectorAll('.screen-tab-content').forEach(el => el.classList.add('hidden'));
+            const activeContent = document.getElementById('screen-content-' + tabIndex);
+            if (activeContent) activeContent.classList.remove('hidden');
+
+            document.querySelectorAll('.screen-tab-btn').forEach(btn => {
+                btn.className = 'screen-tab-btn px-3.5 py-2 rounded-md text-xs font-medium transition-colors bg-white text-muted hover:text-ink border border-zinc-200 inline-flex items-center gap-2';
+            });
+            const activeBtn = document.getElementById('tab-btn-' + tabIndex);
+            if (activeBtn) {
+                activeBtn.className = 'screen-tab-btn px-3.5 py-2 rounded-md text-xs font-medium transition-colors bg-ink text-white inline-flex items-center gap-2';
+            }
+
+            const urlSpan = document.getElementById('mockup-url');
+            if (urlSpan && tabData[tabIndex]) {
+                urlSpan.textContent = tabData[tabIndex].url;
+            }
+        }
+
+        // 3. Modal Zoom Screenshot
+        const zoomModal = document.getElementById('image-zoom-modal');
+        const zoomImg = document.getElementById('zoom-img');
+        const zoomCaption = document.getElementById('zoom-caption');
+
+        function openImageZoom(src, caption) {
+            zoomImg.src = src;
+            zoomCaption.textContent = caption;
+            zoomModal.classList.remove('hidden');
+            zoomModal.classList.add('flex');
+        }
+
+        function zoomActiveImage() {
+            const current = tabData[activeTabIndex];
+            if (current) {
+                openImageZoom(current.img, current.caption);
+            }
+        }
+
+        function closeImageZoom() {
+            zoomModal.classList.add('hidden');
+            zoomModal.classList.remove('flex');
+        }
+
+        zoomModal.addEventListener('click', (e) => {
+            if (e.target === zoomModal) closeImageZoom();
+        });
+
+        // 4. Modal Alur Sistem
+        const demoModal = document.getElementById('demo-modal');
+        function openDemoModal() {
+            demoModal.classList.remove('hidden');
+            demoModal.classList.add('flex');
+        }
+        function closeDemoModal() {
+            demoModal.classList.add('hidden');
+            demoModal.classList.remove('flex');
+        }
+        demoModal.addEventListener('click', (e) => {
+            if (e.target === demoModal) closeDemoModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!demoModal.classList.contains('hidden')) closeDemoModal();
+                if (!zoomModal.classList.contains('hidden')) closeImageZoom();
+            }
+        });
+
+        // 5. Salin Teks ke Clipboard
+        function salinTeks(teks) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(teks);
+            } else {
+                const inputSementara = document.createElement('textarea');
+                inputSementara.value = teks;
+                document.body.appendChild(inputSementara);
+                inputSementara.select();
+                document.execCommand('copy');
+                document.body.removeChild(inputSementara);
+            }
+
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = 'Disalin: ' + teks;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2400);
+        }
+    </script>
+</body>
+</html>
